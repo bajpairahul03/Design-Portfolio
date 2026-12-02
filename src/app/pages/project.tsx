@@ -183,7 +183,7 @@ function NextProject({ project }: { project: Project }) {
       data-cursor-bg={project.ink}
       data-cursor-fg={project.color}
     >
-      <div className="relative z-10 flex min-h-[64svh] flex-col justify-between px-5 py-10 md:px-10 md:py-12">
+      <div className="relative z-10 flex min-h-[40svh] flex-col justify-between md:min-h-[64svh] px-5 py-10 md:px-10 md:py-12">
         <p className="inline-flex items-center gap-2 text-[15px] font-semibold">
           Next project <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
           {project.locked && <NdaPill />}
@@ -319,7 +319,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
         </div>
       </header>
 
-      <div className="project-body grid gap-12 px-5 py-[clamp(4rem,12vh,8rem)] md:grid-cols-12 md:gap-8 md:px-10">
+      <div className="project-body grid gap-12 px-5 py-[clamp(3rem,7vh,4.5rem)] md:py-[clamp(4rem,12vh,8rem)] md:grid-cols-12 md:gap-8 md:px-10">
         <dl className="project-block grid content-start gap-7 md:sticky md:top-[calc(var(--header-height)+2rem)] md:col-span-3 md:self-start">
           {[
             ['My role', project.role],

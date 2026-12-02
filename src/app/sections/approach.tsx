@@ -37,7 +37,7 @@ export function Approach() {
   }, { scope: root })
 
   return (
-    <section ref={root} id="my-approach" aria-labelledby="approach-title" className="px-5 py-[clamp(6rem,18vh,13rem)] md:px-10">
+    <section ref={root} id="my-approach" aria-labelledby="approach-title" className="px-5 py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(6rem,18vh,13rem)] md:px-10">
       <h2 id="approach-title" className="approach-text max-w-[21ch] text-[clamp(2.1rem,5.3vw,6.25rem)] font-[640] leading-[1.02] tracking-[-0.038em]">
         Good product design has to work for the user and the business at the same time.{' '}
         <span className="approach-chip relative -top-[0.06em] mx-[0.08em] inline-block h-[0.82em] w-[1.5em] overflow-hidden rounded-full align-middle">
@@ -46,7 +46,7 @@ export function Approach() {
         Here’s how I get there.
       </h2>
 
-      <div className="practice mt-[clamp(4.5rem,12vh,9rem)] grid gap-12 md:grid-cols-3 md:gap-8">
+      <div className="practice mt-14 md:mt-[clamp(4.5rem,12vh,9rem)] grid gap-12 md:grid-cols-3 md:gap-8">
         {practice.map((item) => (
           <article key={item.title} className="practice-item border-t border-foreground/80 pt-6">
             <h3 className="text-[clamp(1.75rem,2.6vw,2.6rem)] font-bold tracking-[-0.03em] [font-stretch:110%]">{item.title}</h3>

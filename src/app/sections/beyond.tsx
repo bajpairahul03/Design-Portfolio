@@ -28,7 +28,7 @@ export function BeyondWork() {
   }, { scope: root })
 
   return (
-    <section ref={root} id="beyond-work" aria-labelledby="beyond-title" className="px-5 py-[clamp(5rem,14vh,10rem)] md:px-10">
+    <section ref={root} id="beyond-work" aria-labelledby="beyond-title" className="px-5 py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(5rem,14vh,10rem)] md:px-10">
       <div className="grid gap-12 md:grid-cols-12 md:items-center md:gap-8">
         <figure className="beyond-photo overflow-hidden rounded-[20px] md:col-span-5 md:w-full md:max-w-[calc(90svh*4/5)] md:justify-self-end">
           <img src={photos.candid} alt="Rahul smiling on a street at night" width={1164} height={1383} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-[50%_40%]" />

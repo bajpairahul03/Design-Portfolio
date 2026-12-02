@@ -42,7 +42,7 @@ export function Experience() {
   }, { scope: root })
 
   return (
-    <section ref={root} id="experience" aria-labelledby="experience-title" className="overflow-hidden py-[clamp(6rem,16vh,11rem)]">
+    <section ref={root} id="experience" aria-labelledby="experience-title" className="overflow-hidden py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(6rem,16vh,11rem)]">
       <div className="grid gap-10 px-5 md:grid-cols-12 md:px-10">
         <div className="md:col-span-4">
           <h2 id="experience-title" className="display text-[clamp(2.75rem,5.4vw,5.75rem)]">Experience</h2>

@@ -36,7 +36,7 @@ export function AboutPage() {
         </figure>
       </section>
 
-      <section aria-label="My story" className="px-5 pt-[clamp(5rem,14vh,9rem)] md:px-10">
+      <section aria-label="My story" className="px-5 pt-[clamp(3.5rem,8vh,5rem)] md:pt-[clamp(5rem,14vh,9rem)] md:px-10">
         {about.story.map((item) => (
           <div key={item.heading} className="about-block grid gap-4 border-t border-border py-10 md:grid-cols-12 md:gap-8">
             <h2 className="text-[clamp(1.6rem,2.4vw,2.4rem)] font-bold leading-tight tracking-[-0.025em] [font-stretch:108%] md:col-span-4">{item.heading}</h2>
@@ -45,7 +45,7 @@ export function AboutPage() {
         ))}
       </section>
 
-      <section aria-labelledby="career-title" className="px-5 pt-[clamp(5rem,14vh,9rem)] md:px-10">
+      <section aria-labelledby="career-title" className="px-5 pt-[clamp(3.5rem,8vh,5rem)] md:pt-[clamp(5rem,14vh,9rem)] md:px-10">
         <h2 id="career-title" className="about-block display text-[clamp(2.75rem,5.4vw,5.75rem)]">Career</h2>
         <ol className="mt-12 [--career:clamp(1.6rem,2.6vw,2.6rem)] md:mt-16">
           {about.career.map((item, index) => (
@@ -64,7 +64,7 @@ export function AboutPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="education-title" className="grid gap-12 px-5 py-[clamp(5rem,14vh,9rem)] md:grid-cols-12 md:gap-8 md:px-10">
+      <section aria-labelledby="education-title" className="grid gap-12 px-5 py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(5rem,14vh,9rem)] md:grid-cols-12 md:gap-8 md:px-10">
         <div className="about-block md:col-span-6">
           <h2 id="education-title" className="text-[clamp(1.6rem,2.4vw,2.4rem)] font-bold tracking-[-0.025em] [font-stretch:108%]">Education</h2>
           <ul className="mt-6 grid gap-5">

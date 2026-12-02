@@ -97,7 +97,7 @@ function HeroStage() {
 
 function HeroStatement() {
   return (
-    <div id="my-story" className="hero-statement px-5 py-[clamp(5rem,14vh,9rem)] md:px-10">
+    <div id="my-story" className="hero-statement px-5 py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(5rem,14vh,9rem)] md:px-10">
       <div className="statement-then">
         <h2 className="statement-line display max-w-[11ch] text-[clamp(2.6rem,8vw,4.75rem)] tracking-[-0.03em] lg:text-[clamp(2.25rem,3.55vw,4.5rem)]">
           Fourteen years of features in.

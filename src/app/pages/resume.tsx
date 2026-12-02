@@ -36,7 +36,7 @@ export function ResumePage() {
         </p>
       </section>
 
-      <section aria-labelledby="resume-experience" className="px-5 pt-[clamp(5rem,14vh,9rem)] md:px-10">
+      <section aria-labelledby="resume-experience" className="px-5 pt-[clamp(3.5rem,8vh,5rem)] md:pt-[clamp(5rem,14vh,9rem)] md:px-10">
         <h2 id="resume-experience" className="resume-block display text-[clamp(2.75rem,5.4vw,5.75rem)]">Experience</h2>
         <div className="mt-10">
           {experience.map((job) => (
@@ -58,7 +58,7 @@ export function ResumePage() {
         </div>
       </section>
 
-      <section aria-label="Skills and education" className="grid gap-14 px-5 py-[clamp(5rem,14vh,9rem)] md:grid-cols-12 md:gap-8 md:px-10">
+      <section aria-label="Skills and education" className="grid gap-14 px-5 py-[clamp(3.5rem,8vh,5rem)] md:py-[clamp(5rem,14vh,9rem)] md:grid-cols-12 md:gap-8 md:px-10">
         <div className="resume-block md:col-span-6">
           <h2 className="text-[clamp(1.6rem,2.4vw,2.4rem)] font-bold tracking-[-0.025em] [font-stretch:108%]">Skills</h2>
           <div className="mt-6 grid gap-7">

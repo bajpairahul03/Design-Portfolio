@@ -83,7 +83,7 @@ export function WorkPage() {
           Product work first: the DesignO redesign at Design'N'Buy, then the BlockBolt merchant dashboard and wallet. Earlier brand and social work follows. Each is a short version of the case study: the problem, what I owned, the decisions that mattered and what changed.
         </p>
       </section>
-      <ol className="px-5 pb-[clamp(5rem,14vh,10rem)] md:px-10" aria-label="Projects">
+      <ol className="px-5 pb-[clamp(3.5rem,8vh,5rem)] md:pb-[clamp(5rem,14vh,10rem)] md:px-10" aria-label="Projects">
         {projects.map((project) => <WorkRow key={project.id} project={project} />)}
       </ol>
     </div>

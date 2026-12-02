@@ -196,7 +196,7 @@ export function SelectedWork() {
     <section ref={root} id="selected-work" aria-labelledby="selected-work-title" className="work-sequence relative">
       <div className="chapter-stack relative flow-root">
         <div className="work-veil bg-background">
-          <div className="work-veil-content flex min-h-[80svh] flex-col items-center justify-center px-5 text-center md:min-h-[100svh]">
+          <div className="work-veil-content flex flex-col items-center justify-center px-5 pb-[clamp(3rem,7vh,4.5rem)] text-center md:min-h-[100svh] md:pb-0">
             <h2 id="selected-work-title" className="display-wide text-[clamp(3.75rem,15.5vw,17rem)] leading-[0.82]">
               Selected
               <br />
