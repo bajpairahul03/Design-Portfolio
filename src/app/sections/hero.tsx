@@ -21,7 +21,7 @@ const notes: Note[] = [
   { id: 'eyes', part: 'Eyes', title: 'I look before I draw', text: 'Audits, stakeholder goals and competitor analysis come before the first sketch.', side: 'left', pin: [0.5, 0.27], box: [0.46, 0.256, 0.546, 0.288] },
   { id: 'heart', part: 'Heart', title: 'I care how it feels to use', text: 'Small details decide whether a product feels calm or confusing.', side: 'right', pin: [0.62, 0.575], box: [0.56, 0.5, 0.72, 0.688] },
   { id: 'zip', part: 'Zip', title: 'I cut what doesn’t earn its place', text: 'Every feature, option and label has to justify itself.', side: 'right', pin: [0.455, 0.65], box: [0.44, 0.475, 0.47, 0.988] },
-  { id: 'arm', part: 'Arm', title: 'I build what I design, in code', text: 'Front-end in HTML, CSS and React, and working prototypes with Claude.', side: 'left', pin: [0.36, 0.688], box: [0.31, 0.5, 0.43, 0.963] },
+  { id: 'arm', part: 'Arm', title: 'I prototype what I design, in code', text: 'I vibe-code working prototypes with Claude, so people click through ideas, not just mockups.', side: 'left', pin: [0.36, 0.688], box: [0.31, 0.5, 0.43, 0.963] },
 ]
 
 // Rides on a copy of the photo's crop, so pins share the photo's parallax and scroll scale.
@@ -77,7 +77,7 @@ function HeroStage() {
             <p className="mb-4 text-[15px] font-semibold md:text-base">
               Product Designer · UI/UX · 5+ years
             </p>
-            <p className="text-lg leading-snug md:text-[1.35rem]">I design complex products and stay with them until they ship. Most recently I led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor. I also write front-end code and prototype with Claude, so ideas get tested as working software, not just as mockups.</p>
+            <p className="text-lg leading-snug md:text-[1.35rem]">I design complex products and stay with them until they ship. Most recently I led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor. I also vibe-code working prototypes with Claude, so ideas get tested as working software, not just as mockups.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="#selected-work" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#f4f4f1] px-6 text-[15px] font-semibold text-[#111315] transition-transform active:scale-[0.97]">
                 See the work <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2} />

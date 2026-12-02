@@ -29,7 +29,7 @@ export const featuredProjects = projects.filter((project) => !project.earlier &&
 // One line per role for the homepage strip, in resumeSections order.
 const jobSummaries = [
   'Led the DesignO redesign; web-to-print product UX',
-  'Apps, dashboards and web products; front end in React',
+  'Apps, dashboards and web products, from flows to final UI',
   'Websites, campaigns and branding',
 ]
 
@@ -70,7 +70,7 @@ export const interests = [
   { title: 'Shopping', text: 'I can’t walk through a store, or an online checkout, without asking why I picked something up or why I left. Useful habit when you design for print shops and payments.' },
 ]
 
-export const toolkit = ['Figma', 'Claude', 'Claude Code', 'React', 'HTML', 'CSS', 'CSS-in-JS', 'Jira', 'Adobe Illustrator', 'Adobe Photoshop']
+export const toolkit = ['Figma', 'Claude', 'Claude Code', 'HTML', 'CSS', 'Jira', 'Adobe Illustrator', 'Adobe Photoshop']
 
 // [Draft] Sample quotes written to fill the layout, not said by anyone yet: swap in real words from Rahul's colleagues
 // or clients before the site goes public.

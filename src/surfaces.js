@@ -12,7 +12,7 @@ export const resumeSections = [
     'Designed BlockBolt’s merchant dashboard as the only designer: nine modules covering payments, invoicing, POS, paylinks and multi-chain orders (ICP, Solana, Sui), March 2024 – March 2025.',
     'Designed the BlockBolt Wallet onboarding and payment flow on Sui.',
     'Designed mobile apps, websites and dashboards end to end, from user flows and wireframes to high-fidelity UI.',
-    'Built responsive front-end interfaces in HTML, CSS and React, keeping what shipped close to what was designed.',
+    'Worked with developers on responsive front ends in HTML and CSS, keeping what shipped close to what was designed.',
     'Produced social and marketing design for BlockBolt and PocketPay within brand guidelines; styled WordPress sites with developers.',
   ]],
   ['Web Designer | iCONEX India | Nov 2021 - Nov 2022', [
@@ -28,9 +28,9 @@ export const education = [
 
 export const skillGroups = [
   ['Product & UX', ['Product & UX design', 'Information architecture', 'User flows & interaction design', 'Design systems', 'Complex workflows, dashboards & admin panels', 'UX audits & competitor analysis', 'Usability testing', 'Accessible design']],
-  ['AI-assisted workflow', ['AI-assisted prototyping with Claude', 'Concept exploration', 'AI-assisted front-end implementation']],
+  ['AI-assisted workflow', ['Vibe coding & AI prototyping with Claude', 'Concept exploration', 'Working prototypes in code']],
   ['Design tools', ['Figma', 'Adobe Illustrator', 'Adobe Photoshop']],
-  ['Development', ['HTML', 'CSS', 'React (CSS-in-JS)', 'Responsive web', 'WordPress theming']],
+  ['Development', ['HTML', 'CSS', 'Responsive web', 'WordPress theming']],
   ['Visual', ['Branding & marketing design']],
 ]
 
@@ -134,7 +134,7 @@ export async function downloadResume() {
   write('UI/UX Designer | Product Designer', 12, true, 7)
   document.setTextColor(35, 35, 35)
   write('work.rahulbajpai@gmail.com | +91 9589424837 | in.linkedin.com/in/rahulbajpai-uxdesigner', 9, false, 10)
-  write('UI/UX & Product Designer with 5 years of experience across SaaS platforms, dashboards, mobile apps and websites. Led the end-to-end redesign of DesignO, a 14-year-old web-to-print editor, from audit to launch in 10 months. Works across UX strategy, flows, prototyping, UI and design systems, and writes front-end code in HTML, CSS and React.', 9, false, 12)
+  write('UI/UX & Product Designer with 5 years of experience across SaaS platforms, dashboards, mobile apps and websites. Led the end-to-end redesign of DesignO, a 14-year-old web-to-print editor, from audit to launch in 10 months. Works across UX strategy, flows, prototyping, UI and design systems, and vibe-codes working prototypes with Claude.', 9, false, 12)
   write('EXPERIENCE', 10, true, 8)
   for (const [title, bullets] of resumeSections) {
     write(title, 9.1, true, 5)
