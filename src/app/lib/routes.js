@@ -1,4 +1,4 @@
-export const projectIds = ['designo', 'blockbolt-dashboard', 'blockbolt-app', 'social-media', 'linq50']
+export const projectIds = ['designo', 'designo-admin', 'blockbolt-dashboard', 'blockbolt-app', 'social-media', 'linq50']
 
 // Earlier placeholder projects; old links to them land on the Work index.
 const retiredIds = ['hello', 'vr']

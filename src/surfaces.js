@@ -6,7 +6,7 @@ export const resumeSections = [
     'Replaced product-by-product workflows with one editor shell for merchandise, printing, packaging and photo books, so new product types became configuration work instead of new interfaces.',
     'Designed live pricing beside the design, visible print guides (safe, cut, bleed) and a shared 2D/3D preview across every product.',
     'Built the design system and responsive layouts that carry the same components from desktop to tablet to phone, including a mobile-first editor, with keyboard support, screen-reader labels and touch-sized controls.',
-    'Shaped product strategy with stakeholders and reviewed builds with developers through launch.',
+    'Redesigned the DesignO admin with Claude, from UI audit to working prototype, in 1.5 months.',
   ]],
   ['UI/UX Designer | MCS Ventures | Dec 2022 - Mar 2025', [
     'Designed BlockBolt’s merchant dashboard as the only designer: nine modules covering payments, invoicing, POS, paylinks and multi-chain orders (ICP, Solana, Sui), March 2024 – March 2025.',

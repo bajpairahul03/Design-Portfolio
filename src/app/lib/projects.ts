@@ -28,6 +28,16 @@ import designoLayers from '../../assets/work/designo-layers.webp'
 import designoMobileTshirt from '../../assets/work/designo-mobile-tshirt.webp'
 import designoMobileBoxPreview from '../../assets/work/designo-mobile-box-preview.webp'
 import designoMobileBooth from '../../assets/work/designo-mobile-booth.webp'
+import adminProductsBefore from '../../assets/work/designo-admin-products-before.webp'
+import adminProductsAfter from '../../assets/work/designo-admin-products-after.webp'
+import adminTemplatesBefore from '../../assets/work/designo-admin-templates-before.webp'
+import adminTemplatesAfter from '../../assets/work/designo-admin-templates-after.webp'
+import adminCalendarBefore from '../../assets/work/designo-admin-job-calendar-before.webp'
+import adminCalendarAfter from '../../assets/work/designo-admin-job-calendar-after.webp'
+import adminAddProduct from '../../assets/work/designo-admin-add-product.webp'
+import adminEditOrder from '../../assets/work/designo-admin-edit-order.webp'
+import adminProductsFiltered from '../../assets/work/designo-admin-products-filtered.webp'
+import adminProductsEmpty from '../../assets/work/designo-admin-products-empty.webp'
 
 export type Metric = { value: string; label: string }
 export type Shot = { src: string; alt: string; width: number; height: number; caption?: string }
@@ -219,6 +229,120 @@ export const projects: Project[] = [
     color: '#5b54e0',
     ink: '#f5f4ff',
     cover: { src: designoSportsTee, alt: 'DesignO editor with a sports T-shirt: printing method, size and quantity pricing, Front, Back, Left and Right views, and a 3D preview of the layered design', width: 1568, height: 726 },
+  },
+  {
+    id: 'designo-admin',
+    name: 'DesignO Admin',
+    category: 'B2B SaaS · Admin dashboard',
+    headline: 'The back office, rebuilt to match the editor.',
+    description: 'Print shops run their business from DesignO’s admin: products, orders, templates and production jobs. I redesigned it end to end, from a UI audit to a working prototype, and it went from brainstorm to build in 1.5 months.',
+    summary: 'I redesigned DesignO’s admin, where print shops manage products, orders, templates and production, from UI audit to working prototype.',
+    role: 'Product designer, end to end',
+    title: 'Product Designer',
+    credit: 'Product designer · Design’N’Buy · Launching soon',
+    organization: 'Design’N’Buy',
+    timeline: 'November – December 2026',
+    status: 'Built and in QA, launching soon',
+    team: 'Brief from the company director; I designed it and worked with one developer and one QA engineer',
+    scope: 'UI audit · Layout options · Design system · Screens & states · Working prototype · Build review',
+    metrics: [
+      { value: '1.5 months', label: 'Brainstorm to build' },
+      { value: '6', label: 'Modules redesigned' },
+      { value: '115+', label: 'Screens and states designed' },
+    ],
+    overview: 'DesignO’s admin is where a print shop runs the business behind the editor: it adds products, sets up templates, takes orders and schedules production. The editor had just been rebuilt, but the admin still looked and worked like the old product. I redesigned it end to end with Claude in my workflow, presented it as a working prototype, and the developer built it while I designed. Brainstorm to build took 1.5 months.',
+    problem: {
+      body: 'The admin worked, but years of additions showed. Auditing it screen by screen, I found four problems:',
+      points: [
+        { title: 'An outdated look.', text: 'It hadn’t been redesigned in years and no longer matched the new editor shoppers see.' },
+        { title: 'Every module had its own pattern.', text: 'Products, orders, templates and jobs each placed search, filters and actions differently.' },
+        { title: 'Lists were hard to work with.', text: 'Search, filters, bulk actions and columns were scattered across toolbars, buttons and an Actions menu on every row.' },
+        { title: 'Forms were long and flat.', text: 'Adding a product or editing an order meant one long page with every field at the same weight.' },
+      ],
+    },
+    insight: 'The same people use an admin every day. Consistency matters more than novelty: learn one list and one form, and you know the whole product.',
+    decisions: [
+      {
+        basis: 'How I worked',
+        title: 'Claude in the loop, from audit to prototype',
+        body: 'I used Claude at every stage. It helped me inventory every screen of the old admin, then produce dashboard and layout options for the director to choose from. Once a direction was picked, I built the Figma file in order (foundations, components, layout, then screens), with Claude doing the building and me directing every decision. The result was a working prototype the director could click through, and development started while I was still designing.',
+        shots: [],
+      },
+      {
+        basis: 'Built',
+        title: 'One list pattern for every module',
+        body: 'Products, orders and templates now share one list: search and store first, filters and column controls on the right, checkboxes for bulk actions, and a row menu instead of an Actions button on every row. Learn it once, and every module works the same way.',
+        compare: true,
+        shots: [
+          { src: adminProductsBefore, alt: 'The old DesignO admin products list with a dark sidebar, a grey table header and an Actions dropdown on every row', width: 1568, height: 726, caption: 'Before: the old products list' },
+          { src: adminProductsAfter, alt: 'The redesigned products list with search and store filter above the table, status badges and a row menu', width: 1568, height: 726, caption: 'After: the shared list pattern' },
+        ],
+      },
+      {
+        basis: 'Built',
+        title: 'Filters you can see, and a plan for empty tables',
+        body: 'Applied filters show as chips above the table, each removable, with Clear all beside them. Every list also has an empty state, a no-results state and a loading state, so a new shop sees what to do first instead of a blank table.',
+        shots: [
+          { src: adminProductsFiltered, alt: 'Products list filtered by type Merchandise and status Enabled, with both filters shown as removable chips', width: 1440, height: 1024, caption: 'Applied filters as chips' },
+          { src: adminProductsEmpty, alt: 'Empty products list reading No products yet, with a button to add the first product', width: 1440, height: 1024, caption: 'Empty state: the first step, not a blank table' },
+        ],
+      },
+      {
+        basis: 'Built',
+        title: 'A form grouped by the decisions it asks for',
+        body: 'Add product is grouped into cards: product details, personalization and template details first, then libraries, 3D preview, background and upload settings as sections that collapse and show their current setting when closed. Required fields are marked, and the common path fits on one screen.',
+        shots: [{ src: adminAddProduct, alt: 'Add New Product form with product details, product image, personalization, template details, and collapsed sections for libraries, 3D preview, background preview and upload settings', width: 1440, height: 1471, caption: 'Add product, grouped and collapsible' }],
+      },
+      {
+        basis: 'Built',
+        title: 'Templates as cards, with actions that don’t shout',
+        body: 'The old page stacked four filter dropdowns, five bulk-action buttons and five coloured icons on every card. Now the filters sit in one row, bulk actions appear only once cards are selected, and each card keeps quiet icons for everyday actions, with the rest in a menu.',
+        compare: true,
+        shots: [
+          { src: adminTemplatesBefore, alt: 'The old templates page with filter dropdowns, Check All, Uncheck All, Delete Selected and Download Selected buttons, and five coloured action icons on each card', width: 1568, height: 726, caption: 'Before: every action on every card' },
+          { src: adminTemplatesAfter, alt: 'The redesigned templates grid with one filter row and quiet icon actions on each card', width: 1568, height: 726, caption: 'After: one filter row, quieter cards' },
+        ],
+      },
+      {
+        basis: 'Built',
+        title: 'An order on one page',
+        body: 'Edit order puts the order details, customer, items and totals on one page. Each item shows its artwork, options, price and output status, with its job actions beside it, so production questions get answered without leaving the order.',
+        shots: [{ src: adminEditOrder, alt: 'Edit Order page with order details, customer and addresses, an item card showing artwork, product options, pricing summary and output, plus notes and an order summary', width: 1440, height: 1487, caption: 'Edit order: details, items and production in one place' }],
+      },
+      {
+        basis: 'Built',
+        title: 'A job calendar that flags what’s late',
+        body: 'Jobs on the calendar are marked on time, under three days late or three or more days late, with a legend at the top. The date filters moved into one bar, so the calendar starts higher on the page.',
+        compare: true,
+        shots: [
+          { src: adminCalendarBefore, alt: 'The old job calendar with a radio button form above it and today highlighted in bright cyan', width: 1568, height: 726, caption: 'Before: a form above a calendar' },
+          { src: adminCalendarAfter, alt: 'The redesigned job calendar with one filter bar, a lateness legend and jobs marked on time or late', width: 1568, height: 726, caption: 'After: lateness at a glance' },
+        ],
+      },
+      {
+        basis: 'Built',
+        title: 'White-label and dark mode from the start',
+        body: 'Every DesignO client runs the admin under its own brand, so colour is a token, not a decision baked into screens. Violet, matching the editor, is the default, and each client can swap in its own. The same tokens drive a dark theme and a collapsible sidebar.',
+        shots: [],
+      },
+    ],
+    result: {
+      title: 'Outcome',
+      body: 'The redesign covers six modules (dashboard, products, orders, templates, jobs and the media library) in more than 115 screens and states. It’s built and in QA, and launching soon.',
+      changes: [
+        ['A different layout per module', 'One list and one form pattern'],
+        ['An Actions button on every row', 'Bulk actions and a row menu'],
+        ['Filters hidden in dropdowns', 'Applied filters shown as chips'],
+        ['One fixed colour scheme', 'White-label tokens and dark mode'],
+      ],
+    },
+    takeaway: {
+      line: 'In a tool people use all day, consistency is the feature.',
+      body: 'Working with Claude changed the pace more than the process. Audit, options, system and screens still happened in that order, but each step took days instead of weeks, and the director chose between working options instead of descriptions.',
+    },
+    color: '#26234d',
+    ink: '#f1efff',
+    cover: { src: adminProductsAfter, alt: 'The redesigned DesignO admin products list with search, store filter, status badges and row menus', width: 1568, height: 726 },
   },
   {
     id: 'blockbolt-dashboard',

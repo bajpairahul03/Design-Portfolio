@@ -28,7 +28,7 @@ export const featuredProjects = projects.filter((project) => !project.earlier &&
 
 // One line per role for the homepage strip, in resumeSections order.
 const jobSummaries = [
-  'Led the DesignO redesign; web-to-print product UX',
+  'Redesigned DesignO’s editor and admin; web-to-print product UX',
   'Apps, dashboards and web products, from flows to final UI',
   'Websites, campaigns and branding',
 ]

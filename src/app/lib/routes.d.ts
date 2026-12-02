@@ -1,4 +1,4 @@
-export type ProjectId = 'designo' | 'blockbolt-dashboard' | 'blockbolt-app' | 'social-media' | 'linq50'
+export type ProjectId = 'designo' | 'designo-admin' | 'blockbolt-dashboard' | 'blockbolt-app' | 'social-media' | 'linq50'
 
 export type Route =
   | { page: 'home'; anchor?: string }

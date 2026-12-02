@@ -202,7 +202,7 @@ export function SelectedWork() {
               <br />
               work<span aria-hidden="true" className="work-dot ml-[0.04em] inline-block size-[0.16em] rounded-full align-baseline" style={{ backgroundColor: featuredProjects[0].color }} />
             </h2>
-            <p className="mt-8 max-w-md text-lg text-muted-foreground">Products with a lot going on: a 14-year-old multi-product editor and a crypto payments platform for everyday merchants. Each one owned end to end.</p>
+            <p className="mt-8 max-w-md text-lg text-muted-foreground">Products with a lot going on: a 14-year-old multi-product editor, the admin behind it, and a crypto payments platform for everyday merchants. Each one owned end to end.</p>
           </div>
         </div>
         {featuredProjects.map((project, index) => (
