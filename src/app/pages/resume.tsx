@@ -22,17 +22,22 @@ export function ResumePage() {
       <section className="px-5 pt-[calc(var(--header-height)+clamp(3rem,12vh,8rem))] md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
           <PageTitle className="text-[clamp(4rem,15vw,16rem)] leading-[0.8]">Resume</PageTitle>
-          <a
-            href="./Rahul_Bajpai_Resume.pdf"
-            download
-            className="inline-flex h-14 items-center gap-2.5 rounded-full bg-primary px-7 text-[16px] font-semibold text-primary-foreground transition-transform active:scale-[0.97]"
-          >
-            <Download aria-hidden="true" className="size-5" strokeWidth={2} />
-            Download PDF
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href="./Rahul_Bajpai_Resume.pdf"
+              download
+              className="inline-flex h-14 items-center gap-2.5 rounded-full bg-primary px-7 text-[16px] font-semibold text-primary-foreground transition-transform active:scale-[0.97]"
+            >
+              <Download aria-hidden="true" className="size-5" strokeWidth={2} />
+              Download PDF
+            </a>
+            <a href="./Rahul_Bajpai_Resume.docx" download className="text-[16px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2">
+              Word (.docx)
+            </a>
+          </div>
         </div>
         <p className="mt-10 max-w-[48ch] text-[clamp(1.2rem,1.7vw,1.6rem)] leading-snug">
-          Product designer with 5+ years across SaaS platforms, dashboards, admin tools, mobile apps and websites. Led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor, from audit to launch in 10 months. Strong in information architecture, design systems and complex workflows. Knows HTML and CSS, and vibe-codes working prototypes with Claude so ideas get tested before they’re built.
+          Product designer with 5+ years designing SaaS platforms, dashboards, admin panels, mobile apps and websites. Led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor, from audit to launch in 10 months, after which support tickets fell 30%. Uses AI daily, working with Claude and Claude Code on UI audits, design exploration, Figma builds and vibe-coded working prototypes; this took the DesignO admin from brainstorm to build in 1.5 months. Strong in information architecture, design systems and complex workflows, with working knowledge of HTML and CSS.
         </p>
       </section>
 

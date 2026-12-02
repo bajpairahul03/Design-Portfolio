@@ -1,38 +1,14 @@
 import { stories, storyMarkup } from './stories.js'
+import { resume } from '../scripts/resume-content.mjs'
 
-export const resumeSections = [
-  ['UI/UX & Product Designer | Design’N’Buy | Mar 2025 - Present', [
-    'Led the end-to-end UX and UI redesign of DesignO, Design’N’Buy’s 14-year-old flagship editor, from audit to launch in 10 months (May 2025 – Mar 2026); support tickets fell 30% in the first three months after launch.',
-    'Replaced product-by-product workflows with one editor shell for merchandise, printing, packaging and photo books, so new product types became configuration work instead of new interfaces.',
-    'Designed live pricing beside the design, visible print guides (safe, cut, bleed) and a shared 2D/3D preview across every product.',
-    'Built the design system and responsive layouts that carry the same components from desktop to tablet to phone, including a mobile-first editor, with keyboard support, screen-reader labels and touch-sized controls.',
-    'Redesigned the DesignO admin with Claude, from UI audit to working prototype, in 1.5 months.',
-  ]],
-  ['UI/UX Designer | MCS Ventures | Dec 2022 - Mar 2025', [
-    'Designed BlockBolt’s merchant dashboard as the only designer: nine modules covering payments, invoicing, POS, paylinks and multi-chain orders (ICP, Solana, Sui), March 2024 – March 2025.',
-    'Designed the BlockBolt Wallet onboarding and payment flow on Sui.',
-    'Designed mobile apps, websites and dashboards end to end, from user flows and wireframes to high-fidelity UI.',
-    'Worked with developers on responsive front ends in HTML and CSS, keeping what shipped close to what was designed.',
-    'Produced social and marketing design for BlockBolt and PocketPay within brand guidelines; styled WordPress sites with developers.',
-  ]],
-  ['Web Designer | iCONEX India | Nov 2021 - Nov 2022', [
-    'Designed website layouts and campaign assets for digital marketing.',
-    'Created brand visuals that kept look and message consistent across platforms.',
-    'Supported front-end development and UI improvements.',
-  ]],
-]
+// The CV's experience, shared with the PDF and Word builds so the page and the downloads say the same thing.
+export const resumeSections = resume.experience.map((job) => [`${job.role} | ${job.company} | ${job.dates}`, job.bullets])
 
 export const education = [
   'B.Tech, Computer Science & Engineering | RGPV University, Bhopal | 2017 - 2021',
 ]
 
-export const skillGroups = [
-  ['Product & UX', ['Product & UX design', 'Information architecture', 'User flows & interaction design', 'Design systems', 'Complex workflows, dashboards & admin panels', 'UX audits & competitor analysis', 'Usability testing', 'Accessible design']],
-  ['AI-assisted workflow', ['Vibe coding & AI prototyping with Claude', 'Concept exploration', 'Working prototypes in code']],
-  ['Design tools', ['Figma', 'Adobe Illustrator', 'Adobe Photoshop']],
-  ['Development', ['HTML', 'CSS', 'Responsive web', 'WordPress theming']],
-  ['Visual', ['Branding & marketing design']],
-]
+export const skillGroups = resume.skills.map(([group, list]) => [group, list.split(', ')])
 
 export const skills = `${skillGroups.flatMap(([, items]) => items).join(', ')}.`
 
