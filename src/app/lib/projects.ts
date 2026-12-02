@@ -28,6 +28,9 @@ import designoLayers from '../../assets/work/designo-layers.webp'
 import designoMobileTshirt from '../../assets/work/designo-mobile-tshirt.webp'
 import designoMobileBoxPreview from '../../assets/work/designo-mobile-box-preview.webp'
 import designoMobileBooth from '../../assets/work/designo-mobile-booth.webp'
+import designoOldStudio from '../../assets/work/designo-old-studio-tshirt.webp'
+import adminDashboardLight from '../../assets/work/designo-admin-dashboard-light.webp'
+import adminDashboardDark from '../../assets/work/designo-admin-dashboard-dark.webp'
 import adminProductsBefore from '../../assets/work/designo-admin-products-before.webp'
 import adminProductsAfter from '../../assets/work/designo-admin-products-after.webp'
 import adminTemplatesBefore from '../../assets/work/designo-admin-templates-before.webp'
@@ -141,11 +144,14 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        // shortcut: no screens of the old studio yet, so no before/after slider; add one (compare: true with before and after shots) when they arrive.
         basis: 'Audit',
         title: 'From 14 years of add-ons to one designed whole',
-        body: 'I audited the old studio product by product and mapped every option and tool. The pattern was clear: the features weren’t the problem, the organization was. I rebuilt the experience around the shopper’s task instead of the feature list.',
-        shots: [],
+        body: 'I audited the old studio product by product and mapped every option and tool. The pattern was clear: the features weren’t the problem, the organization was. In the old studio, a T-shirt’s options sat in a narrow side panel, the price hid behind a View Pricing link, and the canvas floated in empty space. I rebuilt the experience around the shopper’s task instead of the feature list.',
+        compare: true,
+        shots: [
+          { src: designoOldStudio, alt: 'The old DesignO studio with a T-shirt: a dark icon rail, a narrow Info panel with colour swatches, a printing method dropdown and a View Pricing link, and the shirt on an empty canvas', width: 1568, height: 726, caption: 'Before: the old studio' },
+          { src: designoTshirt, alt: 'The redesigned DesignO editor with a T-shirt: colour swatches, printing method, a size and quantity grid with prices, and Front, Back, Left and Right views', width: 1568, height: 726, caption: 'After: the same T-shirt in the new editor' },
+        ],
       },
       {
         basis: 'Shipped',
@@ -270,6 +276,12 @@ export const projects: Project[] = [
       },
       {
         basis: 'Built',
+        title: 'A dashboard that answers “how’s business?” first',
+        body: 'The old dashboard opened on a bar chart of order statuses. Now the top row shows revenue today, this week, this month and this year, each against the period before. Below it sit sales by month, orders by status, the top-selling products and recent activity, with one store and year switch for the whole page.',
+        shots: [{ src: adminDashboardLight, alt: 'DesignO admin dashboard: revenue for today, this week, this month and this year with changes, a sales orders chart, an order summary by status, the top 10 selling products and recent orders', width: 1440, height: 1188, caption: 'The dashboard, light theme' }],
+      },
+      {
+        basis: 'Built',
         title: 'One list pattern for every module',
         body: 'Products, orders and templates now share one list: search and store first, filters and column controls on the right, checkboxes for bulk actions, and a row menu instead of an Actions button on every row. Learn it once, and every module works the same way.',
         compare: true,
@@ -321,9 +333,9 @@ export const projects: Project[] = [
       },
       {
         basis: 'Built',
-        title: 'White-label and dark mode from the start',
-        body: 'Every DesignO client runs the admin under its own brand, so colour is a token, not a decision baked into screens. Violet, matching the editor, is the default, and each client can swap in its own. The same tokens drive a dark theme and a collapsible sidebar.',
-        shots: [],
+        title: 'White-label, light and dark from the start',
+        body: 'Every DesignO client runs the admin under its own brand, so colour is a token, not a decision baked into screens. Violet, matching the editor, is the default, and each client can swap in its own. The same tokens drive a full dark theme, switched from the header, and a collapsible sidebar.',
+        shots: [{ src: adminDashboardDark, alt: 'The same DesignO admin dashboard in the dark theme, with the violet accent unchanged', width: 1440, height: 1188, caption: 'The same dashboard, dark theme' }],
       },
     ],
     result: {
