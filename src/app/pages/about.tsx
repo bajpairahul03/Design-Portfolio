@@ -78,9 +78,9 @@ export function AboutPage() {
         </div>
         <div className="about-block md:col-span-5 md:col-start-8">
           <h2 className="text-[clamp(1.6rem,2.4vw,2.4rem)] font-bold tracking-[-0.025em] [font-stretch:108%]">The short version</h2>
-          <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-muted-foreground">Roles, results and skills on one page, with a PDF you can share.</p>
+          <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-muted-foreground">Roles, results and skills on one page, plus a PDF for your hiring team.</p>
           <Link to="#resume" className="mt-8 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2">
-            Read my resume <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+            View resume <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
           </Link>
         </div>
       </section>

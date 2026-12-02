@@ -32,7 +32,7 @@ export function ResumePage() {
           </a>
         </div>
         <p className="mt-10 max-w-[48ch] text-[clamp(1.2rem,1.7vw,1.6rem)] leading-snug">
-          I'm a UI/UX & Product Designer with 5 years of experience across SaaS platforms, dashboards, mobile apps and websites. At Design'N'Buy I led the end-to-end redesign of DesignO, a 14-year-old web-to-print editor, from audit to launch in 10 months. I work from UX strategy to design systems, and I write front-end code myself.
+          Product designer with 5+ years across SaaS platforms, dashboards, admin tools, mobile apps and websites. Led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor, from audit to launch in 10 months. Strong in information architecture, design systems and complex workflows. Writes front-end code (HTML, CSS, React) and uses Claude daily for AI-assisted prototyping and implementation.
         </p>
       </section>
 

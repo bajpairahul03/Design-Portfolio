@@ -46,7 +46,7 @@ export function Experience() {
       <div className="grid gap-10 px-5 md:grid-cols-12 md:px-10">
         <div className="md:col-span-4">
           <h2 id="experience-title" className="display text-[clamp(2.75rem,5.4vw,5.75rem)]">Experience</h2>
-          <p className="mt-5 max-w-[30ch] text-[17px] leading-relaxed text-muted-foreground">5 years, from web design at iCONEX India to leading a flagship product redesign at Design'N'Buy.</p>
+          <p className="mt-5 max-w-[30ch] text-[17px] leading-relaxed text-muted-foreground">5+ years, from building websites to leading the redesign of a flagship product. Every step added a layer: visual design, then product UX, then ownership from strategy to launch.</p>
         </div>
         <ol className="jobs md:col-span-8 md:col-start-5">
           {experience.map((job) => (
@@ -55,6 +55,7 @@ export function Experience() {
               {/* A fixed date column keeps the role column lined up across rows, whatever each date range's length. */}
               <p className="tabular text-right text-[15px] font-medium text-muted-foreground md:order-last">{job.dates}</p>
               <p className="col-span-2 text-[17px] md:col-span-1">{job.role}</p>
+              {job.summary && <p className="col-span-full text-[15px] text-muted-foreground">{job.summary}</p>}
             </li>
           ))}
         </ol>

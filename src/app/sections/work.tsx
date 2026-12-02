@@ -70,17 +70,17 @@ function Chapter({ project, index }: { project: Project; index: number }) {
             <div className="flex flex-wrap gap-3">
               <Link
                 to={`#work/${project.id}`}
-                aria-label={`${project.locked ? 'Unlock case study' : 'Read case study'}: ${project.name}`}
+                aria-label={`${project.locked ? 'Unlock case study' : 'Read the case study'}: ${project.name}`}
                 className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-transform active:scale-[0.97]"
                 style={{ backgroundColor: project.ink, color: project.color }}
               >
                 {project.locked
                   ? <>Unlock case study <Lock aria-hidden="true" className="size-4" strokeWidth={2} /></>
-                  : <>Read case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} /></>}
+                  : <>Read the case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} /></>}
               </Link>
               {film && <WatchFilm film={film} name={project.name} glyph={project.color} className="h-12 border border-current py-0" />}
             </div>
-            <p className="text-[15px] font-medium">{project.role} at {project.organization}{project.locked && ', under NDA'}</p>
+            <p className="text-[15px] font-medium">{project.credit ?? `${project.role} at ${project.organization}`}{project.locked && ', under NDA'}</p>
           </div>
         </div>
 
@@ -202,7 +202,7 @@ export function SelectedWork() {
               <br />
               work<span aria-hidden="true" className="work-dot ml-[0.04em] inline-block size-[0.16em] rounded-full align-baseline" style={{ backgroundColor: featuredProjects[0].color }} />
             </h2>
-            <p className="mt-8 max-w-md text-lg text-muted-foreground">From a 14-year-old web-to-print platform to crypto dashboards, designed end to end.</p>
+            <p className="mt-8 max-w-md text-lg text-muted-foreground">Products with a lot going on: a 14-year-old multi-product editor and a crypto payments platform for everyday merchants. Each one owned end to end.</p>
           </div>
         </div>
         {featuredProjects.map((project, index) => (

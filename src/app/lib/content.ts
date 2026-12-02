@@ -26,9 +26,16 @@ export function projectById(id: ProjectId) {
 export const projectNames = Object.fromEntries(projects.map((project) => [project.id, project.name]))
 export const featuredProjects = projects.filter((project) => !project.earlier && !project.concept)
 
-export const experience = (resumeSections as [string, string[]][]).map(([title, highlights]) => {
+// One line per role for the homepage strip, in resumeSections order.
+const jobSummaries = [
+  'Led the DesignO redesign; web-to-print product UX',
+  'Apps, dashboards and web products; front end in React',
+  'Websites, campaigns and branding',
+]
+
+export const experience = (resumeSections as [string, string[]][]).map(([title, highlights], index) => {
   const [role, company, dates] = title.split(' | ')
-  return { role, company, dates: dates.replace('Present', 'Now'), highlights }
+  return { role, company, dates: dates.replace('Present', 'Now').replace(' - ', ' – '), summary: jobSummaries[index], highlights }
 })
 
 export const education = (educationLines as string[]).map((line) => {
@@ -41,29 +48,29 @@ export const skills = (skillGroups as [string, string[]][]).map(([group, items])
 export const practice = stories.notebook.pages.map((page) => ({ title: page.title, text: page.text, tools: page.items }))
 
 export const about = {
-  title: 'Hello, I’m Rahul Bajpai.',
+  title: 'Hi, I’m Rahul.',
   intro: stories.about.description,
-  story: stories.about.sections.slice(0, 4).map(([heading, body]) => ({ heading, body })),
-  career: stories.about.sections.slice(4, 7).map(([company, body], index) => {
+  story: stories.about.sections.slice(0, 5).map(([heading, body]) => ({ heading, body })),
+  career: stories.about.sections.slice(5, 8).map(([company, body], index) => {
     const job = experience[index]
     return {
       company,
       role: job.role,
       year: job.dates.match(/\d{4}/)![0],
-      dates: job.dates.replace(' - ', ' to ').replace('Now', 'now'),
+      dates: job.dates.replace(' – ', ' to ').replace('Now', 'now'),
       body: body.slice(body.indexOf('. ') + 2),
     }
   }),
 }
 
 export const interests = [
-  { title: 'Photography', text: 'Chasing light with a camera trains me to notice framing, contrast and the small moments people miss, the same eye I bring to a layout.' },
-  { title: 'Guitar', text: 'Hours of practice for one clean riff. Guitar taught me that rhythm, repetition and patience are what make anything feel effortless.' },
-  { title: 'Travel', text: 'New places mean new signage, new apps and new habits. Watching how strangers find their way is free usability research.' },
-  { title: 'Shopping', text: 'I can’t walk through a store or an app without studying it: what draws me in, what makes me pick it up and what makes me leave.' },
+  { title: 'Photography', text: 'Photography trains my eye for framing, contrast and the small things people miss. Same eye, different canvas.' },
+  { title: 'Guitar', text: 'Hours of practice for one clean riff. Anything that feels effortless was rehearsed a lot.' },
+  { title: 'Travel', text: 'New cities mean new signs, new apps and new habits. Watching strangers find their way is free usability research.' },
+  { title: 'Shopping', text: 'I can’t walk through a store, or an online checkout, without asking why I picked something up or why I left. Useful habit when you design for print shops and payments.' },
 ]
 
-export const toolkit = ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'HTML', 'CSS', 'CSS-in-JS', 'React', 'WordPress']
+export const toolkit = ['Figma', 'Claude', 'Claude Code', 'React', 'HTML', 'CSS', 'CSS-in-JS', 'Jira', 'Adobe Illustrator', 'Adobe Photoshop']
 
 // [Draft] Sample quotes written to fill the layout, not said by anyone yet: swap in real words from Rahul's colleagues
 // or clients before the site goes public.

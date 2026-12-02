@@ -34,9 +34,9 @@ export function BeyondWork() {
           <img src={photos.candid} alt="Rahul smiling on a street at night" width={1164} height={1383} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-[50%_40%]" />
         </figure>
         <div className="md:col-span-6 md:col-start-7">
-          <h2 id="beyond-title" className="display text-[clamp(3rem,7vw,7.75rem)]">Still curious.</h2>
+          <h2 id="beyond-title" className="display text-[clamp(3rem,7vw,7.75rem)]">Off the clock.</h2>
           <p className="mt-6 max-w-[34ch] text-[clamp(1.2rem,1.6vw,1.5rem)] leading-snug">
-            Away from the screen I chase light with a camera, play guitar and get lost in new cities. It all finds its way back into the work.
+            Away from the screen I take photos, play guitar and get lost in new cities. All three keep sharpening how I see the work.
           </p>
           <dl className="interests mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
             {interests.map((interest) => {

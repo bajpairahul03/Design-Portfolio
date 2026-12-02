@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties, type FormEve
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronsLeftRight, Lock, X } from 'lucide-react'
 import { gsap, ScrollTrigger, useGSAP, motionOk } from '@/lib/gsap'
 import { Link } from '@/lib/navigation'
-import { email, projectById, projects, type CaseStudy, type Flow, type Metric, type Project, type Quote, type Shot } from '@/lib/content'
+import { email, featuredProjects, projectById, type CaseStudy, type Flow, type Metric, type Project, type Quote, type Shot } from '@/lib/content'
 import { isSealed, isSecure, openedStudy, preloadSealed, unlockStudy } from '@/lib/protected'
 import type { ProjectId } from '@/lib/routes.js'
 import { PageTitle } from '@/components/page-title'
@@ -178,7 +178,7 @@ function NextProject({ project }: { project: Project }) {
       to={`#work/${project.id}`}
       className="group relative block overflow-hidden"
       style={{ backgroundColor: project.color, color: project.ink }}
-      data-cursor={project.locked ? 'Unlock case study' : 'Read case study'}
+      data-cursor={project.locked ? 'Unlock case study' : 'Read the case study'}
       data-cursor-icon={project.locked ? 'lock' : 'arrow'}
       data-cursor-bg={project.ink}
       data-cursor-fg={project.color}
@@ -213,7 +213,7 @@ function NdaPill() {
 }
 
 function Byline({ project }: { project: Project }) {
-  const parts = [project.role, project.organization, project.timeline].filter(Boolean)
+  const parts = [project.title ?? project.role, project.organization, project.timeline].filter(Boolean)
   return (
     <p className="mt-4 text-[15px] font-medium">
       {parts.map((part, index) => (
@@ -230,7 +230,8 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
   const root = useRef<HTMLElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState<Shot | null>(null)
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
+  // Other work (social, brand) stays reachable but out of the chain; from there, Next leads back to the first featured study.
+  const next = featuredProjects[(featuredProjects.indexOf(project) + 1) % featuredProjects.length]
   const cover = study.cover ?? project.cover
 
   useEffect(() => {
@@ -335,16 +336,26 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
         </dl>
 
         <div className="md:col-span-8 md:col-start-5">
-          <p className="project-block max-w-[30ch] text-[clamp(1.5rem,2.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">{project.description}</p>
+          <p className="project-block max-w-[30ch] text-[clamp(1.5rem,2.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">{study.overview ?? project.description}</p>
 
           <section className="project-block mt-20" aria-labelledby="problem-title">
             <h2 id="problem-title" className={heading}>The problem</h2>
             <p className={body}>{study.problem.body}</p>
+            {study.problem.points && (
+              <ol className="mt-8 grid gap-5">
+                {study.problem.points.map((point, index) => (
+                  <li key={point.title} className="grid grid-cols-[auto_1fr] gap-x-4 border-t border-border pt-5 text-[17px] leading-relaxed">
+                    <span className="font-semibold text-muted-foreground tabular">{index + 1}.</span>
+                    <p><span className="font-semibold">{point.title}</span> <span className="text-muted-foreground">{point.text}</span></p>
+                  </li>
+                ))}
+              </ol>
+            )}
             {study.problem.stats && <Stats metrics={study.problem.stats} className="mt-8" />}
             {study.problem.quote && <Blockquote quote={study.problem.quote} />}
           </section>
 
-          <p className="project-block mt-20 max-w-[22ch] text-[clamp(1.9rem,3.4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-primary [font-stretch:110%]">{study.insight}</p>
+          {study.insight && <p className="project-block mt-20 max-w-[22ch] text-[clamp(1.9rem,3.4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-primary [font-stretch:110%]">{study.insight}</p>}
           {study.contrast && <Contrast groups={study.contrast} />}
 
           <section className="mt-20" aria-labelledby="decisions-title">
@@ -367,7 +378,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
             </ol>
           </section>
 
-          <section className="project-block mt-20" aria-labelledby="result-title">
+          {study.result && <section className="project-block mt-20" aria-labelledby="result-title">
             <h2 id="result-title" className={heading}>{study.result.title ?? 'The result'}</h2>
             <p className={body}>{study.result.body}</p>
             {study.result.changes && (
@@ -386,7 +397,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
             {study.result.note && <p className="mt-8 text-[15px] font-semibold text-muted-foreground">{study.result.note}</p>}
             {study.result.metrics && <Stats metrics={study.result.metrics} className={study.result.note ? 'mt-3' : 'mt-8'} />}
             {study.result.quote && <Blockquote quote={study.result.quote} />}
-          </section>
+          </section>}
 
           {study.partners && (
             <section className="project-block mt-20" aria-labelledby="partners-title">
@@ -409,13 +420,13 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           </section>
 
           <section className="project-block mt-16 rounded-[20px] border border-border p-6 md:p-8" aria-labelledby="full-title">
-            <h2 id="full-title" className="text-[15px] font-semibold text-muted-foreground">This is the short version</h2>
-            <p className="mt-3 max-w-[40ch] text-[clamp(1.15rem,1.5vw,1.35rem)] font-semibold leading-snug">The full case study goes deeper into the process and the trade-offs behind each decision. I’m happy to walk you through it.</p>
+            <h2 id="full-title" className="text-[15px] font-semibold text-muted-foreground">There’s more behind this</h2>
+            <p className="mt-3 max-w-[40ch] text-[clamp(1.15rem,1.5vw,1.35rem)] font-semibold leading-snug">The full version covers the research, the options I rejected and the trade-offs behind each decision. Some of it is under NDA, so I prefer to walk through it live.</p>
             <a
-              href={`mailto:${email}?subject=${encodeURIComponent(`Full case study: ${project.name}`)}`}
+              href={`mailto:${email}?subject=${encodeURIComponent(`Walkthrough: ${project.name}`)}`}
               className="mt-5 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2"
             >
-              Ask for the full case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+              Book a walkthrough <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
             </a>
           </section>
         </div>

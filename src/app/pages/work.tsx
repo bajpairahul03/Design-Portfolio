@@ -13,7 +13,7 @@ function WorkRow({ project }: { project: Project }) {
   return (
     <li
       className="work-row group relative grid gap-6 border-t border-border py-8 md:grid-cols-12 md:gap-8 md:py-10"
-      data-cursor={project.locked ? 'Unlock case study' : 'Read case study'}
+      data-cursor={project.locked ? 'Unlock case study' : 'Read the case study'}
       data-cursor-icon={project.locked ? 'lock' : 'arrow'}
       data-cursor-bg={project.color}
       data-cursor-fg={project.ink}
@@ -49,7 +49,7 @@ function WorkRow({ project }: { project: Project }) {
         <dl className="mt-8 grid grid-cols-2 gap-6 md:mt-auto md:pt-8">
           <div>
             <dt className="text-[14px] font-medium text-muted-foreground">My role</dt>
-            <dd className="mt-1 text-[17px] font-semibold">{project.role}, {project.organization}</dd>
+            <dd className="mt-1 text-[17px] font-semibold">{project.credit ?? `${project.role}, ${project.organization}`}</dd>
           </div>
           <div>
             <dt className="text-[14px] font-medium text-muted-foreground">{metric.label}</dt>
@@ -80,7 +80,7 @@ export function WorkPage() {
       <section className="px-5 pb-[clamp(3rem,8vh,6rem)] pt-[calc(var(--header-height)+clamp(3rem,12vh,8rem))] md:px-10">
         <PageTitle className="text-[clamp(4.5rem,18vw,19rem)] leading-[0.8]">Work</PageTitle>
         <p className="mt-10 max-w-[42ch] text-[clamp(1.2rem,1.7vw,1.6rem)] leading-snug">
-          Product work first: the DesignO redesign at Design'N'Buy, then the BlockBolt merchant dashboard and app. Earlier brand and social work follows. Each is a short version of the case study: the problem, what I owned, the decisions that mattered and what changed.
+          Product work first: the DesignO redesign at Design'N'Buy, then the BlockBolt merchant dashboard and wallet. Earlier brand and social work follows. Each is a short version of the case study: the problem, what I owned, the decisions that mattered and what changed.
         </p>
       </section>
       <ol className="px-5 pb-[clamp(5rem,14vh,10rem)] md:px-10" aria-label="Projects">

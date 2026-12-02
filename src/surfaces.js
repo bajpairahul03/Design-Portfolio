@@ -1,22 +1,24 @@
 import { stories, storyMarkup } from './stories.js'
 
 export const resumeSections = [
-  ["UI/UX & Product Designer | Design'N'Buy | Mar 2025 - Present", [
-    'Led the end-to-end UX and UI redesign of DesignO, Design\'N\'Buy\'s 14-year-old flagship editor, from audit to launch in 10 months.',
-    'Unified merchandise, printing, packaging and photo books into one editor with live pricing, print guides and a 2D/3D preview.',
-    'Built the design system and responsive layouts that carry the same components from desktop to tablet to phone.',
+  ['UI/UX & Product Designer | Design’N’Buy | Mar 2025 - Present', [
+    'Led the end-to-end UX and UI redesign of DesignO, Design’N’Buy’s 14-year-old flagship editor, from audit to launch in 10 months (May 2025 – Mar 2026); support tickets fell 30% in the first three months after launch.',
+    'Replaced product-by-product workflows with one editor shell for merchandise, printing, packaging and photo books, so new product types became configuration work instead of new interfaces.',
+    'Designed live pricing beside the design, visible print guides (safe, cut, bleed) and a shared 2D/3D preview across every product.',
+    'Built the design system and responsive layouts that carry the same components from desktop to tablet to phone, including a mobile-first editor, with keyboard support, screen-reader labels and touch-sized controls.',
     'Shaped product strategy with stakeholders and reviewed builds with developers through launch.',
   ]],
   ['UI/UX Designer | MCS Ventures | Dec 2022 - Mar 2025', [
+    'Designed BlockBolt’s merchant dashboard as the only designer: nine modules covering payments, invoicing, POS, paylinks and multi-chain orders (ICP, Solana, Sui), March 2024 – March 2025.',
+    'Designed the BlockBolt Wallet onboarding and payment flow on Sui.',
     'Designed mobile apps, websites and dashboards end to end, from user flows and wireframes to high-fidelity UI.',
     'Built responsive front-end interfaces in HTML, CSS and React, keeping what shipped close to what was designed.',
-    'Created social media and marketing design within brand guidelines.',
-    'Styled and customized WordPress websites alongside developers.',
+    'Produced social and marketing design for BlockBolt and PocketPay within brand guidelines; styled WordPress sites with developers.',
   ]],
   ['Web Designer | iCONEX India | Nov 2021 - Nov 2022', [
-    'Designed website layouts and marketing assets for digital campaigns.',
-    'Created branding visuals that kept the look and message consistent across platforms.',
-    'Helped with front-end development and UI improvements.',
+    'Designed website layouts and campaign assets for digital marketing.',
+    'Created brand visuals that kept look and message consistent across platforms.',
+    'Supported front-end development and UI improvements.',
   ]],
 ]
 
@@ -25,10 +27,11 @@ export const education = [
 ]
 
 export const skillGroups = [
-  ['Skills', ['UI/UX & product design', 'Interaction design & user flows', 'Usability testing & user research', 'Front-end development & responsive web design', 'Branding & marketing creatives']],
-  ['Design', ['Figma', 'Adobe Illustrator', 'Adobe Photoshop']],
-  ['Development', ['HTML', 'CSS', 'React (CSS-in-JS & UI design)']],
-  ['Web technologies', ['WordPress theme styling & customization']],
+  ['Product & UX', ['Product & UX design', 'Information architecture', 'User flows & interaction design', 'Design systems', 'Complex workflows, dashboards & admin panels', 'UX audits & competitor analysis', 'Usability testing', 'Accessible design']],
+  ['AI-assisted workflow', ['AI-assisted prototyping with Claude', 'Concept exploration', 'AI-assisted front-end implementation']],
+  ['Design tools', ['Figma', 'Adobe Illustrator', 'Adobe Photoshop']],
+  ['Development', ['HTML', 'CSS', 'React (CSS-in-JS)', 'Responsive web', 'WordPress theming']],
+  ['Visual', ['Branding & marketing design']],
 ]
 
 export const skills = `${skillGroups.flatMap(([, items]) => items).join(', ')}.`

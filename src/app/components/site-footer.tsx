@@ -98,15 +98,18 @@ export function SiteFooter() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_52%_46%_at_50%_50%,#eef1f6_38%,rgb(238_241_246/0)_100%)] dark:bg-[radial-gradient(ellipse_52%_46%_at_50%_50%,#151515_38%,rgb(21_21_21/0)_100%)]" />
 
       <div className="flex flex-1 flex-col items-center justify-center px-5 pb-10 pt-[calc(var(--header-height)+3rem)] text-center">
-        <h2 id="contact-title" className="display-wide max-w-[11ch] text-[clamp(2.6rem,8vw,9rem)]">
-          Let’s connect.
+        <h2 id="contact-title" className="display-wide max-w-[14ch] text-[clamp(2.6rem,8vw,9rem)]">
+          Let’s build something people get.
         </h2>
+        <p className="mt-6 max-w-[40ch] text-[clamp(1.05rem,1.4vw,1.25rem)] leading-snug text-muted-foreground">
+          I’m open to Senior UI/UX and Product Designer roles. Based in Ahmedabad, available to join immediately, and happy to work from anywhere. If your product has a lot going on, I’d like to hear about it.
+        </p>
         <Magnetic className="mt-12">
           <a
             href={`mailto:${email}`}
             className="grid size-36 place-items-center rounded-full bg-primary text-[17px] font-semibold text-primary-foreground transition-transform duration-500 ease-expo hover:scale-[1.04] active:scale-[0.97] md:size-44 md:text-lg"
           >
-            Get in touch
+            Email me
           </a>
         </Magnetic>
         <a href={`mailto:${email}`} className="mt-8 text-lg font-medium underline decoration-1 underline-offset-[6px] hover:decoration-2">
@@ -129,7 +132,7 @@ export function SiteFooter() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-border bg-[#eef1f6]/90 px-5 py-5 text-[15px] backdrop-blur-md md:px-10 dark:bg-[#151515]/90">
-        <p>© 2026 Rahul Bajpai</p>
+        <p>© 2026 Rahul Bajpai. Designed and built by me, with Claude as my pair-programmer.</p>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link to="#work" className="hover:underline">Work</Link>
           <Link to="#about" className="hover:underline">About</Link>

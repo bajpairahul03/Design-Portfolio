@@ -17,11 +17,11 @@ let introPlayed = false
 // Pins and boxes are fractions of the 1164 × 1106 portrait, so each note stays on its body part at any crop.
 // Order is priority: when a column runs out of room, the last notes are dropped first.
 const notes: Note[] = [
-  { id: 'head', part: 'Head', title: 'I see the big picture', text: 'Every screen answers to a user need and a business goal.', side: 'right', pin: [0.53, 0.2], box: [0.408, 0.156, 0.576, 0.4] },
-  { id: 'eyes', part: 'Eyes', title: 'I research before I design', text: 'Stakeholder interviews, competitor analysis and user feedback shape each design.', side: 'left', pin: [0.5, 0.27], box: [0.46, 0.256, 0.546, 0.288] },
-  { id: 'heart', part: 'Heart', title: 'I’m from Balaghat', text: 'Originally from Balaghat, Madhya Pradesh.', side: 'right', pin: [0.62, 0.575], box: [0.56, 0.5, 0.72, 0.688] },
-  { id: 'zip', part: 'Zip', title: 'I keep it simple', text: 'I turn complex challenges into simple, intuitive designs.', side: 'right', pin: [0.455, 0.65], box: [0.44, 0.475, 0.47, 0.988] },
-  { id: 'arm', part: 'Arm', title: 'I build what I design', text: 'Responsive front-end code in HTML, CSS and React.', side: 'left', pin: [0.36, 0.688], box: [0.31, 0.5, 0.43, 0.963] },
+  { id: 'head', part: 'Head', title: 'I start with the whole system', text: 'Every screen answers to a user need and a business goal.', side: 'right', pin: [0.53, 0.2], box: [0.408, 0.156, 0.576, 0.4] },
+  { id: 'eyes', part: 'Eyes', title: 'I look before I draw', text: 'Audits, stakeholder goals and competitor analysis come before the first sketch.', side: 'left', pin: [0.5, 0.27], box: [0.46, 0.256, 0.546, 0.288] },
+  { id: 'heart', part: 'Heart', title: 'I care how it feels to use', text: 'Small details decide whether a product feels calm or confusing.', side: 'right', pin: [0.62, 0.575], box: [0.56, 0.5, 0.72, 0.688] },
+  { id: 'zip', part: 'Zip', title: 'I cut what doesn’t earn its place', text: 'Every feature, option and label has to justify itself.', side: 'right', pin: [0.455, 0.65], box: [0.44, 0.475, 0.47, 0.988] },
+  { id: 'arm', part: 'Arm', title: 'I build what I design, in code', text: 'Front-end in HTML, CSS and React, and working prototypes with Claude.', side: 'left', pin: [0.36, 0.688], box: [0.31, 0.5, 0.43, 0.963] },
 ]
 
 // Rides on a copy of the photo's crop, so pins share the photo's parallax and scroll scale.
@@ -75,12 +75,12 @@ function HeroStage() {
         <div className="hero-lead md:w-[26rem]">
           <div className="hero-fade">
             <p className="mb-4 text-[15px] font-semibold md:text-base">
-              UI/UX & Product Designer at <span className="whitespace-nowrap">Design'N'Buy</span>
+              Product Designer · UI/UX · 5+ years
             </p>
-            <p className="text-lg leading-snug md:text-[1.35rem]">I make complex products feel simple. Most recently, I led the redesign of DesignO, a 14-year-old web-to-print editor.</p>
+            <p className="text-lg leading-snug md:text-[1.35rem]">I design complex products and stay with them until they ship. Most recently I led the end-to-end redesign of DesignO, Design’N’Buy’s 14-year-old web-to-print editor. I also write front-end code and prototype with Claude, so ideas get tested as working software, not just as mockups.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="#selected-work" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#f4f4f1] px-6 text-[15px] font-semibold text-[#111315] transition-transform active:scale-[0.97]">
-                View work <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2} />
+                See the work <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2} />
               </Link>
               <Link to="#resume" className="inline-flex h-12 items-center gap-2 rounded-full border border-[#f4f4f1]/60 px-6 text-[15px] font-semibold backdrop-blur-sm transition-colors hover:bg-[#f4f4f1]/12 active:scale-[0.97]">
                 Resume <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
@@ -100,20 +100,20 @@ function HeroStatement() {
     <div id="my-story" className="hero-statement px-5 py-[clamp(5rem,14vh,9rem)] md:px-10">
       <div className="statement-then">
         <h2 className="statement-line display max-w-[11ch] text-[clamp(2.6rem,8vw,4.75rem)] tracking-[-0.03em] lg:text-[clamp(2.25rem,3.55vw,4.5rem)]">
-          Complex challenges in.
+          Fourteen years of features in.
         </h2>
       </div>
       <span aria-hidden="true" className="statement-spacer hidden" />
       <div className="statement-now mt-6 lg:mt-0">
         <p className="statement-line display max-w-[11ch] text-[clamp(2.6rem,8vw,4.75rem)] tracking-[-0.03em] text-primary lg:text-[clamp(2.25rem,3.55vw,4.5rem)]">
-          Simple, intuitive designs out.
+          One editor out.
         </p>
         <div className="statement-detail mt-8 max-w-[23rem]">
           <p className="text-[17px] leading-relaxed text-muted-foreground">
-            Like a 14-year-old editor, rebuilt around the four things every shopper does: choose, design, check and buy.
+            DesignO had grown a different workflow for every product it sold. I rebuilt it around the four things every shopper does: choose, design, check and buy.
           </p>
           <Link to="#work/designo" className="mt-5 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2">
-            See the DesignO case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+            See how DesignO was rebuilt <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
           </Link>
         </div>
       </div>

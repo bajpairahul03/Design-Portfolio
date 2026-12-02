@@ -22,7 +22,13 @@ const createKey = () => `${Date.now().toString(36)}-${(keySeed++).toString(36)}`
 const easeInOutQuart = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2)
 
 function documentTitle(route: Route) {
-  return route.page === 'home' ? 'Rahul Bajpai | UI/UX & Product Designer' : `${routeTitle(route, projectNames)} | Rahul Bajpai`
+  if (route.page === 'home') return 'Rahul Bajpai — Product Designer (UI/UX)'
+  if (route.page === 'about' || route.page === 'resume') return `${routeTitle(route)} — Rahul Bajpai, Product Designer`
+  if (route.page === 'project') {
+    const kind = { 'social-media': 'social campaigns', linq50: 'identity' }[route.id as string] ?? 'case study'
+    return `${projectNames[route.id]} ${kind} — Rahul Bajpai`
+  }
+  return `${routeTitle(route, projectNames)} — Rahul Bajpai`
 }
 
 function Page({ route }: { route: Route }) {
