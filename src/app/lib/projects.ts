@@ -166,7 +166,7 @@ export const projects: Project[] = [
         flows: [
           { label: 'The shopper journey in the redesigned editor', steps: ['Choose options', 'Design', 'Check in 2D and 3D', 'See the price update', 'Save, share or add to cart'] },
         ],
-        shots: [{ src: designoTshirt, alt: 'DesignO editor with a T-shirt: colour swatches, printing method, a size and quantity grid with per-size prices, average print price and artwork setup price, and Front, Back, Left and Right views', width: 1568, height: 726, caption: 'Merchandise: colours, printing method and size-by-size pricing beside the design' }],
+        shots: [{ src: designoSportsTee, alt: 'DesignO editor with a sports T-shirt: printing method, size and quantity pricing, Front, Back, Left and Right views, and a 3D preview of the layered design', width: 1568, height: 726, caption: 'Merchandise: printing method and size-by-size pricing beside the design' }],
       },
       {
         basis: 'Shipped',
@@ -269,16 +269,19 @@ export const projects: Project[] = [
     insight: 'The same people use an admin every day. Consistency matters more than novelty: learn one list and one form, and you know the whole product.',
     decisions: [
       {
+        basis: 'Built',
+        title: 'A dashboard that answers “how’s business?”, in light and dark',
+        body: 'The old dashboard opened on a bar chart of order statuses. Now the top row shows revenue today, this week, this month and this year, each against the period before, with sales by month, orders by status, top sellers and recent activity below. Every DesignO client runs the admin under its own brand, so colour is a token, not a decision baked into screens: violet, matching the editor, is the default, each client can swap in its own, and the same tokens drive a full dark theme switched from the header.',
+        shots: [
+          { src: adminDashboardLight, alt: 'DesignO admin dashboard in the light theme: revenue for today, this week, this month and this year with changes, a sales orders chart, an order summary by status, the top 10 selling products and recent orders', width: 1440, height: 1188, caption: 'Light theme' },
+          { src: adminDashboardDark, alt: 'The same DesignO admin dashboard in the dark theme, with the violet accent unchanged', width: 1440, height: 1188, caption: 'Dark theme' },
+        ],
+      },
+      {
         basis: 'How I worked',
         title: 'Claude in the loop, from audit to prototype',
         body: 'I used Claude at every stage. It helped me inventory every screen of the old admin, then produce dashboard and layout options for the director to choose from. Once a direction was picked, I built the Figma file in order (foundations, components, layout, then screens), with Claude doing the building and me directing every decision. The result was a working prototype the director could click through, and development started while I was still designing.',
         shots: [],
-      },
-      {
-        basis: 'Built',
-        title: 'A dashboard that answers “how’s business?” first',
-        body: 'The old dashboard opened on a bar chart of order statuses. Now the top row shows revenue today, this week, this month and this year, each against the period before. Below it sit sales by month, orders by status, the top-selling products and recent activity, with one store and year switch for the whole page.',
-        shots: [{ src: adminDashboardLight, alt: 'DesignO admin dashboard: revenue for today, this week, this month and this year with changes, a sales orders chart, an order summary by status, the top 10 selling products and recent orders', width: 1440, height: 1188, caption: 'The dashboard, light theme' }],
       },
       {
         basis: 'Built',
@@ -331,12 +334,6 @@ export const projects: Project[] = [
           { src: adminCalendarAfter, alt: 'The redesigned job calendar with one filter bar, a lateness legend and jobs marked on time or late', width: 1568, height: 726, caption: 'After: lateness at a glance' },
         ],
       },
-      {
-        basis: 'Built',
-        title: 'White-label, light and dark from the start',
-        body: 'Every DesignO client runs the admin under its own brand, so colour is a token, not a decision baked into screens. Violet, matching the editor, is the default, and each client can swap in its own. The same tokens drive a full dark theme, switched from the header, and a collapsible sidebar.',
-        shots: [{ src: adminDashboardDark, alt: 'The same DesignO admin dashboard in the dark theme, with the violet accent unchanged', width: 1440, height: 1188, caption: 'The same dashboard, dark theme' }],
-      },
     ],
     result: {
       title: 'Outcome',
@@ -354,7 +351,7 @@ export const projects: Project[] = [
     },
     color: '#26234d',
     ink: '#f1efff',
-    cover: { src: adminProductsAfter, alt: 'The redesigned DesignO admin products list with search, store filter, status badges and row menus', width: 1568, height: 726 },
+    cover: { src: adminDashboardLight, alt: 'The redesigned DesignO admin dashboard with revenue for today, this week, this month and this year, sales and order charts, top sellers and recent orders', width: 1440, height: 1188 },
   },
   {
     id: 'blockbolt-dashboard',
