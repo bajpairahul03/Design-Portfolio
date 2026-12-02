@@ -35,7 +35,7 @@ export function MetricValue({ value }: { value: string }) {
 
 function ChapterMetric({ metric }: { metric: Metric }) {
   return (
-    <div className="flex flex-col-reverse justify-end gap-1.5">
+    <div className="flex flex-col-reverse justify-end gap-2">
       <dt className="max-w-[22ch] text-[14px] font-medium leading-snug">{metric.label}</dt>
       <dd className="whitespace-nowrap text-[clamp(1.5rem,2.35vw,2.6rem)] font-bold leading-none tracking-[-0.035em] [font-stretch:106%] tabular">
         <MetricValue value={metric.value} />
@@ -56,17 +56,17 @@ function Chapter({ project, index }: { project: Project; index: number }) {
       <div className="relative flex min-h-[100svh] flex-col px-5 pb-8 pt-[calc(var(--header-height)+2.5rem)] md:px-10 md:pb-10">
         <div className="relative z-10 flex flex-1 flex-col md:w-[44%]">
           <h3 id={`chapter-${project.id}`} className="chapter-title display text-[clamp(3rem,7vw,8.5rem)]">{project.name}</h3>
-          <p className="mt-5 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
-          <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{project.description}</p>
+          <p className="mt-6 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
+          <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed">{project.description}</p>
 
           <figure className="chapter-figure relative mt-8 md:hidden">
             <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" className="w-full rounded-lg shadow-[0_20px_40px_-20px_rgb(0_0_0/0.5)]" />
           </figure>
 
-          <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6 md:mt-auto md:pt-10">
+          <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-8 md:mt-auto md:pt-12">
             {project.metrics.slice(0, 2).map((metric) => <ChapterMetric key={metric.label} metric={metric} />)}
           </dl>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-5">
             <div className="flex flex-wrap gap-3">
               <Link
                 to={`#work/${project.id}`}

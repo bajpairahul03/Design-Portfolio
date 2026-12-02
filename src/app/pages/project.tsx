@@ -215,11 +215,11 @@ function NdaPill() {
 function Byline({ project }: { project: Project }) {
   const parts = [project.title ?? project.role, project.organization, project.timeline].filter(Boolean)
   return (
-    <p className="mt-4 text-[15px] font-medium">
+    <p className="mt-6 text-[15px] font-medium leading-relaxed">
       {parts.map((part, index) => (
         <Fragment key={part}>
-          {index > 0 && <><span aria-hidden="true" className="px-2">·</span><span className="sr-only">, </span></>}
-          {part}
+          {index > 0 && <><span className="sr-only">,</span> <span aria-hidden="true" className="px-1">·</span> </>}
+          <span className="whitespace-nowrap">{part}</span>
         </Fragment>
       ))}
     </p>
@@ -272,7 +272,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           <Link to="#work" className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full py-2 text-[15px] font-semibold hover:underline">
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={2} /> All work
           </Link>
-          <figure className="project-art-wrap relative mt-6 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:flex md:w-[54%] md:items-center md:justify-center md:pr-10 md:pt-[var(--header-height)]">
+          <figure className="project-art-wrap relative mt-8 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:flex md:w-[54%] md:items-center md:justify-center md:pr-10 md:pt-[var(--header-height)]">
             <img
               src={cover.src}
               alt={cover.alt}
@@ -284,14 +284,14 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
               className={cn('project-art mx-auto block h-auto w-[min(100%,calc(60svh*var(--ratio)))] md:w-[min(100%,calc((92svh-var(--header-height)-6rem)*var(--ratio)))]', screen)}
             />
           </figure>
-          <div className="relative z-10 mt-auto pt-8 md:w-[42%]">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="relative z-10 mt-auto pt-10 md:w-[42%]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
               <p className="text-[15px] font-medium">{project.category}</p>
               {project.status && <p className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">{project.status}</p>}
               <p className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">Short version</p>
             </div>
-            <PageTitle className="mt-4 text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.88]">{project.name}</PageTitle>
-            <p className="mt-5 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
+            <PageTitle className="mt-6 text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.92]">{project.name}</PageTitle>
+            <p className="mt-6 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
             <Byline project={project} />
             {study.film && (
               <WatchFilm
@@ -305,9 +305,9 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
                 style={{ backgroundColor: project.ink, color: project.color }}
               />
             )}
-            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-current/25 pt-8 sm:grid-cols-[repeat(3,max-content)] sm:gap-x-14 md:mt-12">
               {project.metrics.map((metric) => (
-                <div key={metric.label} className="flex flex-col-reverse justify-end gap-1.5">
+                <div key={metric.label} className="flex flex-col-reverse justify-end gap-2">
                   <dt className="max-w-[22ch] text-[14px] font-medium leading-snug">{metric.label}</dt>
                   <dd className="whitespace-nowrap text-[clamp(1.5rem,2.2vw,2.4rem)] font-bold leading-none tracking-[-0.035em] [font-stretch:106%] tabular">
                     <MetricValue value={metric.value} />
@@ -320,7 +320,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
       </header>
 
       <div className="project-body grid gap-12 px-5 py-[clamp(3rem,7vh,4.5rem)] md:py-[clamp(4rem,12vh,8rem)] md:grid-cols-12 md:gap-8 md:px-10">
-        <dl className="project-block grid content-start gap-7 md:sticky md:top-[calc(var(--header-height)+2rem)] md:col-span-3 md:self-start">
+        <dl className="project-block grid content-start gap-8 md:sticky md:top-[calc(var(--header-height)+2rem)] md:col-span-3 md:self-start">
           {[
             ['My role', project.role],
             ['Team', project.team],
@@ -330,7 +330,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           ].filter(([, value]) => value).map(([term, value]) => (
             <div key={term}>
               <dt className="text-[14px] font-medium text-muted-foreground">{term}</dt>
-              <dd className="mt-1 text-[17px] font-semibold leading-snug">{value}</dd>
+              <dd className="mt-1.5 text-[17px] font-semibold leading-snug">{value}</dd>
             </div>
           ))}
         </dl>
@@ -362,12 +362,12 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
             <h2 id="decisions-title" className={cn('project-block', heading)}>Key decisions</h2>
             <ol>
               {study.decisions.map((decision, index) => (
-                <li key={decision.title} className="project-block mt-10 border-t border-border pt-8">
+                <li key={decision.title} className="project-block mt-14 border-t border-border pt-10">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p className="text-[15px] font-semibold text-muted-foreground tabular">{String(index + 1).padStart(2, '0')}</p>
                     {decision.basis && <p className="rounded-full border border-border px-2.5 py-0.5 text-[13px] font-semibold text-muted-foreground">{decision.basis}</p>}
                   </div>
-                  <h3 className="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.9vw,1.9rem)] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{decision.title}</h3>
+                  <h3 className="mt-4 max-w-[30ch] text-[clamp(1.35rem,1.9vw,1.9rem)] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{decision.title}</h3>
                   <p className={body}>{decision.body}</p>
                   {decision.flows && <Flows flows={decision.flows} />}
                   {decision.compare && decision.shots.length === 2
@@ -504,8 +504,8 @@ function ProjectGate({ project, onUnlock }: { project: Project; onUnlock: () => 
               <p className="text-[15px] font-medium">{project.category}</p>
               <NdaPill />
             </div>
-            <PageTitle className="mt-4 text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.88]">{project.name}</PageTitle>
-            <p className="mt-5 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
+            <PageTitle className="mt-6 text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.92]">{project.name}</PageTitle>
+            <p className="mt-6 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
             <Byline project={project} />
             <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed">{project.description}</p>
           </div>
