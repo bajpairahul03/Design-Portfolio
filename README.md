@@ -32,6 +32,20 @@ The CV is a one-page, ATS-friendly document in PDF and Word. Its words live in o
 
 To keep the CV readable by applicant tracking systems: one column, standard section names (Summary, Skills, Experience, Education), plain text with no icons, tables or text boxes, and contact details in the body rather than a header.
 
+### Job profiles
+
+The LinkedIn profile (linkedin.com/in/rahulbajpai-uxdesigner) mirrors the CV and the case studies: the headline, the About section, experience titles, dates and bullets, projects (DesignO, DesignO Admin, BlockBolt) with case study links, the Featured portfolio link, and skills. When the CV or a case study changes, update the profile to match, in these places:
+
+- Experience and projects: the same titles, dates and bullets as `scripts/resume-content.mjs`, with each project's `#work/<id>` link.
+- Easy Apply CV: upload the new `public/Rahul_Bajpai_Resume.pdf` in LinkedIn Jobs > Application settings.
+- Open to work: job titles, locations, notice period and expected salary (visible to recruiters only).
+
+Keep "Notify network" off when editing roles, so changes don't create a post. Naukri is still to be updated the same way.
+
+### Job applications
+
+Everything used to fill application forms lives in `job-search.local.md`, which is git-ignored and stays on this machine because it holds the address, date of birth and salary. It has the personal details, preferences (CTC, notice period, locations), education with marks, work history, Workday field values, answers to common questions, the portal accounts in use and a tracker of every application sent. Add each new application and any new answer to it after submitting.
+
 ## Case Studies
 
 Each case study is an entry in [src/app/lib/projects.ts](src/app/lib/projects.ts), with its screens in `src/assets/work/` as WebP. The featured order on the homepage, the Work page and each study's Next project link follows the order of that array; entries marked `earlier: true` appear only on the Work page. The current order is DesignO (editor), DesignO Admin, BlockBolt Merchant Dashboard and BlockBolt Wallet, followed by the earlier Blockbolt & PocketPay social work and Linq50.

@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+# Private job-application answers and tracker
+job-search.local.md
 # Readable NDA source; only src/app/lib/sealed-case-studies.json is committed
 src/protected/
 # Full-size originals and storyboard explorations stay local
